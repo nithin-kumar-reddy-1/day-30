@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Tasks</title>
+  <style>
+    .highlight { color: blue; }
+    .rounded { border-radius: 8px; }
+    .hovered { background-color: lightgray; }
+    .emoji::after { content: ' 😊'; }
+  </style>
+</head>
+<body>
+
+  <!-- Elements for getElementsByTagName -->
+  <h1>Main Title</h1>
+  <h1>Second Title</h1>
+  <h2>Subheading 1</h2>
+  <h2>Subheading 2</h2>
+  <p>Paragraph 1</p>
+  <p>Paragraph 2</p>
+  <div></div>
+  <div></div>
+  <ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+  </ul>
+  <img src="img1.jpg" alt="">
+  <img src="img2.jpg" alt="">
+  <section>Section 1</section>
+  <section>Section 2</section>
+  <table><tr><td>Cell 1</td><td>Cell 2</td></tr></table>
+  <button>Button 1</button>
+  <button>Button 2</button>
+  <footer>Footer 1</footer>
+  <footer>Footer 2</footer>
+
+  <!-- Elements for querySelector -->
+  <div id="main">
+    <input type="text">
+    <div class="card">
+      <p>Paragraph in Card</p>
+      <h3 class="title">Card Title</h3>
+    </div>
+  </div>
+  <label>Label Here</label>
+  <ul class="nav">
+    <li>Home</li>
+    <li>About</li>
+  </ul>
+  <section>
+    <img src="img3.jpg" alt="">
+  </section>
+
+  <!-- Elements for querySelectorAll -->
+  <div class="item">Item A</div>
+  <div class="item">Item B</div>
+  <div class="menu-item">Menu A</div>
+  <div class="menu-item">Menu B</div>
+  <a href="#">Link 1</a>
+  <a href="#">Link 2</a>
+  <div class="link">Link Box 1</div>
+  <div class="link">Link Box 2</div>
+  <input type="text" value="Text1">
+  <input type="text" value="Text2">
+  <div class="notification">Note 1</div>
+  <div class="notification">Note 2</div>
+  <div class="card">Card A</div>
+  <div class="card">Card B</div>
+  <div class="error">Wrong</div>
+  <div class="error">Wrong</div>
+  <div class="emoji">Smiley</div>
+  <div class="emoji">Happy</div>
+  <table>
+    <tr><td>1</td><td>2</td></tr>
+    <tr><td>3</td><td>4</td></tr>
+  </table>
+
+  <script>
+    // Part 1 — getElementsByTagName()
+    let pTags = document.getElementsByTagName('p');                         // Task 1
+    console.log(pTags);
+
+    let liTags = document.getElementsByTagName('li');                       // Task 2
+    for (let li of liTags) console.log(li.textContent);
+
+    let h2Tags = document.getElementsByTagName('h2');                       // Task 3
+    for (let h2 of h2Tags) h2.style.color = 'purple';
+
+    let divTags = document.getElementsByTagName('div');                     // Task 4
+    console.log('Number of <div>: ', divTags.length);
+
+    let imgTags = document.getElementsByTagName('img');                     // Task 5
+    for (let img of imgTags) img.style.width = '200px';
+
+    let sections = document.getElementsByTagName('section');               // Task 6
+    for (let section of sections) section.style.border = '2px solid red';
+
+    let h1Tags = document.getElementsByTagName('h1');                       // Task 7
+    for (let h1 of h1Tags) h1.style.fontSize = '32px';
+
+    let tables = document.getElementsByTagName('table');                    // Task 8
+    for (let table of tables) table.style.backgroundColor = 'lightyellow';
+
+    let buttons = document.getElementsByTagName('button');                  // Task 9
+    for (let btn of buttons) btn.classList.add('rounded');
+
+    let footers = document.getElementsByTagName('footer');                  // Task 10
+    for (let footer of footers) footer.style.display = 'none';
+
+    // Part 2 — querySelector()
+    document.querySelector('h1').textContent = 'Updated Heading';           // Task 11
+
+    document.querySelector('.highlight').style.fontWeight = 'bold';        // Task 12
+
+    document.querySelector('#main').style.backgroundColor = 'lightblue';   // Task 13
+
+    document.querySelector('input').value = 'Hello';                        // Task 14
+
+    document.querySelector('.card p').style.textDecoration = 'underline';  // Task 15
+
+    document.querySelector('.card .title').style.fontFamily = 'Arial';     // Task 16
+
+    document.querySelector('.btn')?.textContent = 'Clicked';               // Task 17
+
+    document.querySelector('label').style.color = 'green';                 // Task 18
+
+    console.log(document.querySelector('.nav > li').textContent);          // Task 19
+
+    document.querySelector('section img').src = 'new-img.jpg';             // Task 20
+
+    // Part 3 — querySelectorAll()
+    let items = document.querySelectorAll('.item');                        // Task 21
+    console.log(items);
+
+    document.querySelectorAll('.menu-item').forEach(el => {               // Task 22
+      el.style.color = 'brown';
+    });
+
+    document.querySelectorAll('a').forEach(link => {                      // Task 23
+      link.style.textDecoration = 'underline';
+    });
+
+    document.querySelectorAll('.link').forEach(link => {                  // Task 24
+      link.classList.add('hovered');
+    });
+
+    document.querySelectorAll('input').forEach(input => {                 // Task 25
+      input.value = '';
+    });
+
+    document.querySelectorAll('.notification').forEach(note => {          // Task 26
+      note.style.backgroundColor = 'pink';
+    });
+
+    let cards = document.querySelectorAll('.card');                       // Task 27
+    console.log('Total cards:', cards.length);
+
+    document.querySelectorAll('.error').forEach(err => {                  // Task 28
+      err.textContent = 'Fixed';
+    });
+
+    document.querySelectorAll('.emoji').forEach(el => {                   // Task 29
+      el.innerHTML += ' 😊';
+    });
+
+    document.querySelectorAll('td').forEach(cell => {                     // Task 30
+      cell.style.border = '1px solid gray';
+    });
+  </script>
+</body>
+</html>
